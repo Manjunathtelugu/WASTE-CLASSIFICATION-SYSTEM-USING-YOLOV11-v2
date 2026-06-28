@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-gradient: radial-gradient(circle at 0% 0%, #f9fafb 0%, #f3f4f6 100%);
+    --panel-bg: rgba(255, 255, 255, 0.7);
+    --panel-border: rgba(229, 231, 235, 0.6);
+    --text-primary: #1f2937;
+    --text-secondary: #4b5563;
+    --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+    --accent-glow: rgba(16, 185, 129, 0.15);
+    
+    --theme-color-primary: 5, 150, 105; /* Emerald 600 */
+    --ring-color: rgba(5, 150, 105, 0.2);
+  }
+
+  .dark {
+    --bg-gradient: radial-gradient(circle at 0% 0%, #111827 0%, #030712 100%);
+    --panel-bg: rgba(17, 24, 39, 0.7);
+    --panel-border: rgba(55, 65, 81, 0.5);
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --accent-glow: rgba(16, 185, 129, 0.25);
+    
+    --ring-color: rgba(16, 185, 129, 0.3);
+  }
+
+  body {
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px 0 rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--panel-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.glass-input:focus {
+  border-color: rgb(16, 185, 129);
+  box-shadow: 0 0 0 3px var(--ring-color);
+  outline: none;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+/* Tech Grid Pattern Background */
+.tech-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+}
+
+.dark .tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px 0 var(--accent-glow);
+  }
+  50% {
+    box-shadow: 0 0 25px 5px var(--accent-glow);
+  }
+}
+
+.animate-glow {
+  animation: pulse-glow 3s infinite;
+}
+
+/* Heatmap Spot Overlay styling */
+.heatmap-canvas {
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+}
